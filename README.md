@@ -1,68 +1,30 @@
-# Terraform AWS Infrastructure
+# AWS EC2 with Terraform
 
-This project demonstrates Infrastructure as Code using Terraform to provision AWS infrastructure.
+A personal Infrastructure as Code lab for reading a Terraform plan and understanding how an EC2 resource connects to outputs. The example targets `ap-south-1` and defines one `t3.micro` instance.
 
-Terraform automates the creation of an EC2 instance using configuration files.
+## Explore the configuration
 
----
+| File | Purpose |
+| --- | --- |
+| [provider.tf](provider.tf) | AWS region |
+| [main.tf](main.tf) | EC2 image ID, instance type and Name tag |
+| [variables.tf](variables.tf) | Example instance type variable. The resource currently uses a literal value. |
+| [output.tf](output.tf) | Instance ID and public IP, when assigned |
 
-## Technologies Used
+## Validate without creating infrastructure
 
-- Terraform
-- AWS
-- Infrastructure as Code
-- DevOps
+Install Terraform and run these commands from the repository root. Initialization downloads the provider.
 
----
-
-## Project Structure
-
-terraform-aws-infrastructure
-
-main.tf
-provider.tf
-variables.tf
-outputs.tf
-README.md
-
----
-
-## Terraform Workflow
-
-Terraform → AWS Provider → Create EC2 Instance → Infrastructure Deployment
-
----
-
-## Commands Used
-
-Initialize Terraform
-
-terraform init
-
-Validate configuration
-
+```sh
+terraform fmt -check
+terraform init -backend=false
 terraform validate
+```
 
-View infrastructure plan
+## Review a plan
 
-terraform plan
+Use a dedicated AWS sandbox with credentials configured outside the repository. Verify that the AMI is still available in the configured region and check the default VPC and subnet assumptions. Run `terraform plan` and inspect the proposed resource, region and outputs.
 
-Apply infrastructure
+Applying a plan can incur AWS charges. Keep credentials, plan files and state out of Git. If you provision a lab instance, review a destroy plan and remove only resources belonging to your lab when finished.
 
-terraform apply
-
-Destroy infrastructure
-
-terraform destroy
-
----
-
-## Learning Outcomes
-
-Infrastructure as Code
-
-Terraform provisioning
-
-AWS EC2 automation
-
-DevOps automation workflow
+[Christal Selvin · DevOps portfolio](https://github.com/christalselvin)
