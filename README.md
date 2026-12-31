@@ -1,6 +1,15 @@
 # AWS EC2 with Terraform
 
+[![Checks](https://github.com/christalselvin/terraform-aws-infrastructure/actions/workflows/checks.yml/badge.svg)](https://github.com/christalselvin/terraform-aws-infrastructure/actions/workflows/checks.yml)
+
 A personal Infrastructure as Code lab for reading a Terraform plan and understanding how an EC2 resource connects to outputs. The example targets `ap-south-1` and defines one `t3.micro` instance.
+
+```mermaid
+flowchart TD
+A[Provider region] --> C[EC2 resource]
+B[Instance type input] --> C
+C --> D[ID and public IP outputs]
+```
 
 ## Explore the configuration
 
@@ -8,7 +17,7 @@ A personal Infrastructure as Code lab for reading a Terraform plan and understan
 | --- | --- |
 | [provider.tf](provider.tf) | AWS region |
 | [main.tf](main.tf) | EC2 image ID, instance type and Name tag |
-| [variables.tf](variables.tf) | Example instance type variable. The resource currently uses a literal value. |
+| [variables.tf](variables.tf) | Instance type input with a t3.micro default. |
 | [output.tf](output.tf) | Instance ID and public IP, when assigned |
 
 ## Validate without creating infrastructure
