@@ -1,15 +1,12 @@
+![AWS EC2 with Terraform — a cloud above three blocks](docs/cover.jpg)
+
 # AWS EC2 with Terraform
 
 [![Checks](https://github.com/christalselvin/terraform-aws-infrastructure/actions/workflows/checks.yml/badge.svg)](https://github.com/christalselvin/terraform-aws-infrastructure/actions/workflows/checks.yml)
 
 A personal Infrastructure as Code lab for reading a Terraform plan and understanding how an EC2 resource connects to outputs. The example targets `ap-south-1` and defines one `t3.micro` instance.
 
-```mermaid
-flowchart TD
-A[Provider region] --> C[EC2 resource]
-B[Instance type input] --> C
-C --> D[ID and public IP outputs]
-```
+![AWS region and instance type feed the EC2 resource definition, with instance ID and public IP as outputs.](docs/workflow.svg)
 
 ## Explore the configuration
 
